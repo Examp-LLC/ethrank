@@ -17,6 +17,7 @@
 
 import type { NextPage } from 'next'
 import Head from 'next/head'
+import { useRouter } from 'next/router'
 import { ReactNode } from 'react'
 // import ConnectButtonProvider from '../components/ConnectButtonProvider'
 import Footer from '../components/Footer'
@@ -44,14 +45,17 @@ interface PageProps {
 const Header = dynamic(() => import('../components/Header'), { ssr: false })
 
 const Page = (props: PageProps) => {
+  const path = useRouter().asPath.split(/[?#]/, 1)[0]
+
 
   return (
       <div className={styles.container}>
         
         <Head>
-          <title>{props.title}</title>
-          <meta name="description" content="ETHRank - An open source achievement system and API for every Ethereum address" />
-          <link rel="icon" href="/favicon_season5.png" />
+          <title>{path === "/" ? "Ethereum Achievements and Wallet Leaderboard | ETHRank" : props.title}</title>
+          <link rel="canonical" href={"https://www.ethrank.io" + path} />
+          <meta name="description" content="See what your Ethereum activity has earned you. Explore wallet achievements, compare scores, and access the open ETHRank API." />
+          <link rel="icon" href="/favicon-96x96.png" sizes="96x96" type="image/png" />
           <link rel="preconnect" href="https://fonts.googleapis.com" />
           <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="true" />
           <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet" />
